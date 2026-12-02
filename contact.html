@@ -25,33 +25,44 @@
     <main>
         <h2>Send Us an Enquiry</h2>
 
-        <form id="contactForm">
 
-            <label for="firstName">First Name:</label>
-            <input type="text" id="firstName" name="firstName"
-                required minlength="2">
+            
+<form id="contactForm" onsubmit="return validateForm()" novalidate>
 
-            <label for="lastName">Last Name:</label>
-            <input type="text" id="lastName" name="lastName"
-                required minlength="2">
+    <label for="firstName">First Name:</label>
+    <input type="text" id="firstName" name="firstName"
+        placeholder="Enter your first name"
+        minlength="2" maxlength="30" required
+        autocomplete="given-name">
 
-            <label for="email">Email Address:</label>
-            <input type="email" id="email" name="email"
-                required>
+    <label for="lastName">Last Name:</label>
+    <input type="text" id="lastName" name="lastName"
+        placeholder="Enter your last name"
+        minlength="2" maxlength="30" required
+        autocomplete="family-name">
 
-            <label for="reason">Reason for Inquiry:</label>
-            <select id="reason" name="reason" required>
-                <option value="">Select a reason</option>
-                <option value="general">General</option>
-                <option value="feedback">Feedback</option>
-                <option value="technical support">Technical Support</option>
-            </select>
+    <label for="email">Email Address:</label>
+    <input type="email" id="email" name="email"
+        placeholder="example@email.com"
+        required autocomplete="email">
 
-            <label for="message">Message:</label>
-            <textarea id="message" name="message"
-                rows="6" required minlength="10"></textarea>
+    <label for="reason">Reason for Inquiry:</label>
+    <select id="reason" name="reason" required>
+        <option value="">Select a reason</option>
+        <option value="general">General</option>
+        <option value="feedback">Feedback</option>
+        <option value="technical support">Technical Support</option>
+    </select>
 
-            <button type="submit">Send Message</button>
+    <label for="message">Message:</label>
+    <textarea id="message" name="message"
+        rows="6" minlength="10" maxlength="500"
+        placeholder="Write your message here..."
+        required></textarea>
+
+    <button type="submit">Send Message</button>
+
+
 
         </form>
     </main>
@@ -61,20 +72,71 @@
     </footer>
 
     <script>
-        // JavaScript form validation
-        document.getElementById("contactForm").addEventListener("submit", function(event) {
+       
+           
+// Function to check the first name
+function validateFirstName() {
+    const firstName = document.getElementById("firstName").value.trim();
 
-            const message = document.getElementById("message").value.trim();
+    if (firstName.length < 2) {
+        alert("First name must contain at least 2 characters.");
+        return false;
+    }
 
-            if (message.length < 10) {
-                event.preventDefault();
-                alert("Please enter a message with at least 10 characters.");
-                return;
-            }
+    return true;
+}
 
-            event.preventDefault();
-            alert("Thank you! Your message has passed validation.");
-        });
+// Function to check the last name
+function validateLastName() {
+    const lastName = document.getElementById("lastName").value.trim();
+
+    if (lastName.length < 2) {
+        alert("Last name must contain at least 2 characters.");
+        return false;
+    }
+
+    return true;
+}
+
+// Function to check the email
+function validateEmail() {
+    const email = document.getElementById("email").value.trim();
+
+    if (!email.includes("@") || !email.includes(".")) {
+        alert("Please enter a valid email address.");
+        return false;
+    }
+
+    return true;
+}
+
+// Function to check the message
+function validateMessage() {
+    const message = document.getElementById("message").value.trim();
+
+    if (message.length < 10) {
+        alert("Message must contain at least 10 characters.");
+        return false;
+    }
+
+    return true;
+}
+
+// Main form validation function
+function validateForm() {
+
+    if (!validateFirstName()) return false;
+    if (!validateLastName()) return false;
+    if (!validateEmail()) return false;
+    if (!validateMessage()) return false;
+
+    alert("Thank you! Your message has passed validation.");
+
+    return false;
+}
+
+
+        
     </script>
 
 </body>
